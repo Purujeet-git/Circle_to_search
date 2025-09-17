@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Image Analyzer",
+  "version": "1.0",
+  "icons": {
+    "16":"icons/icon16.png",
+    "48":"icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "description": "This description will help you bring the circle to search feature to google chrome if you find something in a website and you want to have a quick summary about it. This is one of the best ways to do so. This extension gives you a concise detail about with an option to search it online if you need to find more detail. ",
+  
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "contextMenus",
+    "storage",
+    "tabs"
+  ],
+  
+  "host_permissions": [
+    "<all_urls>",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Gemini Image Analyzer - Right-click and drag to select area"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
